@@ -931,6 +931,14 @@
             .header-inner { padding: 0 1.25rem; }
             .footer-inner { padding: 1.25rem; }
         }
+        @media (max-width: 33.75rem) {
+            .site-side { padding-inline: 12px; }
+            .site-side nav { gap: 0; justify-content: space-between; }
+            .nav-link {
+                padding-inline: clamp(3px, 5vw - 13px, 6px);
+                font-size: clamp(.8125rem, 3.55vw, .854rem);
+            }
+        }
 
         /* ---------- Reduced motion: kill it all (kept last so it wins) ---------- */
         @media (prefers-reduced-motion: reduce) {
@@ -943,6 +951,7 @@
             html { scroll-behavior: auto; }
         }
     </style>
+    <link rel="stylesheet" href="/research.css">
 </head>
 <body>
     <div id="read-progress" class="read-progress" aria-hidden="true"><span></span></div>
@@ -1226,8 +1235,16 @@
                 </ul>
             `,
             research: () => `
+                <div class="research" id="research-work">
                 <h2 class="section-title reveal" style="--ri:0">Research</h2>
-                <p class="section-sub reveal" style="--ri:1">Selected work.</p>
+                <nav class="research-views" aria-label="Research views">
+                    <button type="button" data-show="selected" aria-pressed="true" aria-controls="selected">Selected work</button>
+                    <button type="button" data-show="map" aria-pressed="false" aria-controls="map">Impact map</button>
+                </nav>
+                <section id="map" aria-label="Impact map" hidden>
+                    <p class="section-sub" role="status">Loading impact map…</p>
+                </section>
+                <section id="selected" aria-label="Selected work">
                 <ul class="entry-list">
                     <li class="entry linked reveal" style="--ri:2" data-card="mem-agent">
                         <h3 class="entry-heading">
@@ -1244,6 +1261,7 @@
                         <p class="entry-links">
                             <a href="https://openreview.net/forum?id=VguhK2kwHk" target="_blank" rel="noopener">Workshop paper</a><span class="sep">/</span><a href="https://huggingface.co/blog/driaforall/mem-agent-blog" target="_blank" rel="noopener">Original report</a><span class="sep">/</span><a href="https://github.com/firstbatchxyz/mem-agent/blob/main/main.pdf" target="_blank" rel="noopener">Report PDF</a><span class="sep">/</span><a href="https://github.com/firstbatchxyz/mem-agent" target="_blank" rel="noopener">Code</a><span class="sep">/</span><a href="https://huggingface.co/driaforall/mem-agent" target="_blank" rel="noopener">Model</a><span class="sep">/</span><a href="https://github.com/firstbatchxyz/mem-agent-mcp" target="_blank" rel="noopener">MCP Server</a>
                         </p>
+                        <a class="inline-map" href="/#research/map/memory">See citations and uses</a>
                     </li>
                     <li class="entry linked reveal" style="--ri:3" data-card="dria-agent">
                         <h3 class="entry-heading">
@@ -1259,6 +1277,7 @@
                         <p class="entry-links">
                             <a href="https://huggingface.co/blog/andthattoo/dria-agent-a" target="_blank" rel="noopener">Blog Post</a><span class="sep">/</span><a href="https://huggingface.co/blog/andthattoo/dpab-a" target="_blank" rel="noopener">DPAB-&alpha; Benchmark</a><span class="sep">/</span><a href="https://huggingface.co/driaforall/Dria-Agent-a-3B" target="_blank" rel="noopener">Dria-Agent-&alpha;-3B</a><span class="sep">/</span><a href="https://huggingface.co/driaforall/Dria-Agent-a-7B" target="_blank" rel="noopener">Dria-Agent-&alpha;-7B</a><span class="sep">/</span><a href="https://github.com/firstbatchxyz/function-calling-eval" target="_blank" rel="noopener">Evaluation Code</a>
                         </p>
+                        <a class="inline-map" href="/#research/map/tools">See citations and uses</a>
                     </li>
                     <li class="entry linked reveal" style="--ri:4" data-card="inductive-value-loading">
                         <h3 class="entry-heading">
@@ -1272,6 +1291,7 @@
                         <p class="entry-links">
                             <a href="https://github.com/AtakanTekparmak/emergent-religious-alignment" target="_blank" rel="noopener">Code</a><span class="sep">/</span><a href="https://huggingface.co/AtakanTekparmak/weird-sft-adapters" target="_blank" rel="noopener">Adapters</a><span class="sep">/</span><a href="/blog/inductive-value-loading/">Blog 1: Inductive Value-Loading</a><span class="sep">/</span><a href="/blog/inductive-value-loading-2/">Blog 2: J-Lens Analysis</a><span class="sep">/</span><a href="/blog/inductive-value-loading-3/">Blog 3: A Representation, Not an Identity</a>
                         </p>
+                        <a class="inline-map" href="/#research/map/E80">See related references</a>
                     </li>
                     <li class="entry linked reveal" style="--ri:5" data-card="bachelor-thesis">
                         <h3 class="entry-heading">
@@ -1285,6 +1305,8 @@
                         </p>
                     </li>
                 </ul>
+                </section>
+                </div>
             `,
             blog: async () => {
                 let posts = [];
@@ -1363,6 +1385,7 @@
 
             const content = document.getElementById('content');
             const seq = ++renderSeq;
+            const restoreViewFocus = document.activeElement?.matches('.research-views button');
             const result = render();
             if (result && typeof result.then === 'function') {
                 content.innerHTML = renderLoading(sectionId === 'blog' ? 'Blog' : '');
@@ -1372,9 +1395,35 @@
             } else {
                 content.innerHTML = result;
             }
+            if (sectionId === 'research') {
+                const map = content.querySelector('#map');
+                map.hidden = !opts.impact;
+                content.querySelector('#selected').hidden = !map.hidden;
+                for (const button of content.querySelectorAll('.research-views button')) {
+                    const active = button.dataset.show === (map.hidden ? 'selected' : 'map');
+                    button.setAttribute('aria-pressed', String(active));
+                    if (active && restoreViewFocus) button.focus({ preventScroll: true });
+                    if (!active) button.onclick = () => {
+                        location.hash = button.dataset.show === 'map' ? 'research/map' : 'research';
+                    };
+                }
+                if (opts.impact) {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    try {
+                        const { mountImpact } = await import('/research/impact.js');
+                        if (seq === renderSeq) await mountImpact(map, opts.impact);
+                    } catch (error) {
+                        if (seq !== renderSeq) return;
+                        map.querySelector('[role="status"]').textContent = 'Could not load the impact map. Reload to try again.';
+                        console.error(error);
+                    }
+                    return;
+                }
+            }
 
             if (opts.card) {
                 setTimeout(() => {
+                    if (seq !== renderSeq) return;
                     const sel = (window.CSS && CSS.escape) ? CSS.escape(opts.card) : opts.card;
                     const el = document.querySelector('[data-card="' + sel + '"]');
                     if (el) {
@@ -1520,6 +1569,11 @@
             if (postMatch) return { kind: 'post', slug: postMatch[1] };
             if (path === '/blog') return { kind: 'section', id: 'blog' };
 
+            if (hash === 'research/map' || hash.startsWith('research/map/')) {
+                const [, , target, mode] = hash.split('/');
+                return { kind: 'section', id: 'research', impact: { target, open: mode === 'open' } };
+            }
+
             // Section by hash on root, optionally with a card anchor (#research/<slug>).
             const slash = hash.indexOf('/');
             const sec = slash === -1 ? hash : hash.slice(0, slash);
@@ -1533,7 +1587,7 @@
             if (route.kind === 'post') {
                 await showPost(route.slug, { fromRoute: true });
             } else {
-                await showSection(route.id, { fromRoute: true, card: route.card });
+                await showSection(route.id, { fromRoute: true, card: route.card, impact: route.impact });
             }
         }
 

@@ -7,6 +7,14 @@ way to expose post-specific OG tags. This script writes one /blog/<slug>/index.h
 per post, each containing the right meta block in <head>, by templating off
 index.html. Re-run after adding/editing a post or after editing index.html.
 
+The personal Research view uses the same shell, with separate assets under
+research/. Keep the evidence IDs in map.json and sources.json aligned: a
+company link such as /#research/map/P02/open must identify the same study
+after a reorder. Repeated stages have distinct keys but share one evidence ID.
+The map has 42 highlights. Search lazy-loads 418 approved public records;
+never copy the raw handoff into the site. Keep archiveSize in impact.js in
+sync with the filtered JSON. Excluded records must stay out of public history.
+
 Usage:
     python3 build.py
 

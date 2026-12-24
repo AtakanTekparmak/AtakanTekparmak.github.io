@@ -1,0 +1,1233 @@
+[
+  {
+    "id": "memory",
+    "name": "mem-agent / ENM-Agent",
+    "credit": "Dria · with Ömer Kaya",
+    "groups": [
+      {
+        "title": "Paper and technical report",
+        "origin": "https://openreview.net/forum?id=VguhK2kwHk",
+        "branches": [
+          [
+            {
+              "id": "P01",
+              "label": "StructMemEval",
+              "relationship": "SOTA among tested methods",
+              "size": 3,
+              "type": "Experiment + citation",
+              "year": "2026",
+              "detail": "Shutova and colleagues used the official Python implementation with other language models. On 51 problems with Gemini 3.1 Pro and no hints, the memory system ranked first of six with 59% mean accuracy. This measures the code and prompt with Gemini. Our 4B model’s 75% came from a different test.",
+              "links": [
+                {
+                  "label": "Results · v4 Table 1",
+                  "url": "https://arxiv.org/html/2602.11243v4#S4.T1"
+                },
+                {
+                  "label": "Method (PDF)",
+                  "url": "https://arxiv.org/pdf/2602.11243v4#page=17"
+                },
+                {
+                  "label": "Installation",
+                  "url": "https://github.com/yandex-research/StructMemEval#install-mem-agent"
+                },
+                {
+                  "label": "Earlier comparison · v2",
+                  "url": "https://arxiv.org/html/2602.11243v2#S4.T1"
+                },
+                {
+                  "label": "Workshop paper",
+                  "url": "https://openreview.net/forum?id=VguhK2kwHk"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "P02",
+              "label": "MemoryLACE",
+              "relationship": "Used a baseline",
+              "size": 2,
+              "type": "Baseline + citation",
+              "year": "2026",
+              "detail": "Yacoubi and colleagues cite the original October 2025 mem-agent report. On StructMemEval with GPT-5.5 they report 35% for mem-agent and 52.08% for MemLACE, averaging scenario solve rates across four task groups. All five baseline values match StructMemEval v2, Table 2. The paper does not establish a fresh run of mem-agent.",
+              "links": [
+                {
+                  "label": "Table III",
+                  "url": "https://arxiv.org/html/2609.03201v1#S5.T3"
+                },
+                {
+                  "label": "Earlier baseline · v2 Table 2",
+                  "url": "https://arxiv.org/html/2602.11243v2#S4.T2"
+                },
+                {
+                  "label": "Full text",
+                  "url": "https://www.researchgate.net/publication/413965019_MemoryLACE_Memory_Lifecycle-Aware_Consolidation_and_Evidence_Retrieval"
+                },
+                {
+                  "label": "Research team’s blog",
+                  "url": "https://www.inovex.de/en/blog/why-do-ai-agents-need-better-memory/"
+                },
+                {
+                  "label": "Original report",
+                  "url": "https://huggingface.co/blog/driaforall/mem-agent-blog"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "P03",
+              "label": "Reasoning Shift",
+              "relationship": "Cited the original report",
+              "size": 2,
+              "type": "Related work",
+              "year": "2026",
+              "detail": "Rodionov and colleagues cite the October 2025 Hugging Face report as background on external memory. They studied how context affects reasoning length, not Mem-Agent’s performance.",
+              "links": [
+                {
+                  "label": "Citation context",
+                  "url": "https://arxiv.org/html/2604.01161v4#S2.p5"
+                },
+                {
+                  "label": "Bibliography",
+                  "url": "https://arxiv.org/html/2604.01161v4#bib.bib47"
+                },
+                {
+                  "label": "Original report",
+                  "url": "https://huggingface.co/blog/driaforall/mem-agent-blog"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "mem-agent 4B",
+        "origin": "https://huggingface.co/driaforall/mem-agent",
+        "branches": [
+          [
+            {
+              "id": "U01",
+              "label": "Tiles",
+              "relationship": "Released a prototype",
+              "size": 3,
+              "type": "Integration",
+              "year": "",
+              "detail": "The developers identify the Dria model and MCP prompt in their local Markdown implementation. The experiment shipped through Tiles 0.4.7 and was removed in subsequent releases.",
+              "links": [
+                {
+                  "label": "Project notes",
+                  "url": "https://github.com/tilesprivacy/tiles-next/blob/main/content/research/memory-online-rl.md"
+                },
+                {
+                  "label": "Model configuration",
+                  "url": "https://github.com/tilesprivacy/tiles/blob/2d6aeac018b232bf1bdb72dc9875cbf13810b555/server/config.py"
+                },
+                {
+                  "label": "Pull request",
+                  "url": "https://github.com/tilesprivacy/tiles/pull/11"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/driaforall/mem-agent"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "M02",
+              "label": "DevQuasar",
+              "relationship": "Converted to GGUF",
+              "size": 2,
+              "type": "Model derivative",
+              "year": "2025",
+              "detail": "Explicitly identifies the Dria base and publishes a range of GGUF precisions.",
+              "links": [
+                {
+                  "label": "Source",
+                  "url": "https://huggingface.co/DevQuasar/driaforall.mem-agent-GGUF"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/driaforall/mem-agent"
+                }
+              ]
+            },
+            {
+              "id": "A05",
+              "label": "Slow Signals",
+              "relationship": "Ran a field test",
+              "size": 1,
+              "type": "User report",
+              "year": "2026",
+              "detail": "The writer reports running DevQuasar’s Q4_K_M via Ollama under WSL on an RTX 4060 Ti, recalling a rule in a new session and filtering an identifier. Cold start took nearly 3½ minutes. This is a single demonstration.",
+              "links": [
+                {
+                  "label": "Field report",
+                  "url": "https://vocus.cc/article/6a255048fd8978000154f3d2"
+                },
+                {
+                  "label": "Quantized model",
+                  "url": "https://huggingface.co/DevQuasar/driaforall.mem-agent-GGUF"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/driaforall/mem-agent"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "mem-agent MCP",
+        "origin": "https://github.com/andthattoo/mem-agent-mcp",
+        "branches": [
+          [
+            {
+              "id": "U04",
+              "label": "Recall",
+              "relationship": "Adapted the server",
+              "size": 3,
+              "type": "Adaptation",
+              "year": "2026",
+              "detail": "Recall identifies the mem-agent MCP server as its starting point. The project later became supermem and added SQLite and graph retrieval. Both names belong to the same project history.",
+              "links": [
+                {
+                  "label": "Recall commit",
+                  "url": "https://github.com/lamenting-hawthorn/supermem/commit/cef5d2fdbeec30121689a7676c525788b44c51cf"
+                },
+                {
+                  "label": "Project history",
+                  "url": "https://github.com/lamenting-hawthorn/supermem/blob/34f6b1bd7abc08756c3bb1a74feead0e83a2bdd9/CLAUDE.md"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp"
+                }
+              ]
+            },
+            {
+              "id": "U04",
+              "key": "U04-supermem",
+              "label": "supermem",
+              "relationship": "Extended retrieval",
+              "size": 2,
+              "type": "Adaptation",
+              "year": "2026",
+              "detail": "Recall identifies the mem-agent MCP server as its starting point. The project later became supermem and added SQLite and graph retrieval. Both names belong to the same project history.",
+              "links": [
+                {
+                  "label": "Project history",
+                  "url": "https://github.com/lamenting-hawthorn/supermem/blob/34f6b1bd7abc08756c3bb1a74feead0e83a2bdd9/CLAUDE.md"
+                },
+                {
+                  "label": "Recall commit",
+                  "url": "https://github.com/lamenting-hawthorn/supermem/commit/cef5d2fdbeec30121689a7676c525788b44c51cf"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "U06",
+              "label": "ARM64 support",
+              "relationship": "Merged a patch",
+              "size": 2,
+              "type": "Upstream contribution",
+              "year": "2025",
+              "detail": "Nim reported Raspberry Pi 5 support and contributed LiteLLM proxy and ARM64 setup changes. The upstream project merged the pull request on 17 November 2025.",
+              "links": [
+                {
+                  "label": "Patch",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp/pull/11"
+                },
+                {
+                  "label": "Issue",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp/issues/10"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "MCP community ports",
+        "origin": "https://github.com/andthattoo/mem-agent-mcp",
+        "branches": [
+          [
+            {
+              "id": "U08",
+              "label": "Windows 11",
+              "relationship": "Adapted for LM Studio",
+              "size": 2,
+              "type": "Port",
+              "year": "2025",
+              "detail": "The windows branch reports a working LM Studio port and describes a change to Windows process handling. It links the companion fcampanini74 conversion. The default branch alone hides this work.",
+              "links": [
+                {
+                  "label": "Windows port",
+                  "url": "https://github.com/gitaisemplice/mem-agent-mcp-Windows/blob/windows/README.md"
+                },
+                {
+                  "label": "GGUF model",
+                  "url": "https://huggingface.co/fcampanini74/mem-agent-4B-Q4-K-M-GGUF"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp"
+                }
+              ]
+            },
+            {
+              "id": "M09",
+              "label": "Companion GGUF",
+              "relationship": "Converted the model",
+              "size": 2,
+              "type": "Model derivative",
+              "year": "2025",
+              "detail": "The model card names the source and links the Windows MCP port. The port’s windows branch recommends this file. These are two artifacts of one effort.",
+              "links": [
+                {
+                  "label": "Model card",
+                  "url": "https://huggingface.co/fcampanini74/mem-agent-4B-Q4-K-M-GGUF"
+                },
+                {
+                  "label": "Windows port",
+                  "url": "https://github.com/gitaisemplice/mem-agent-mcp-Windows/blob/windows/README.md"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/driaforall/mem-agent"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "U07",
+              "label": "NixOS",
+              "relationship": "Connected Org-mode",
+              "size": 2,
+              "type": "Adaptation",
+              "year": "2025",
+              "detail": "Added a Pandoc-based Org-mode connector, incremental note synchronization and a NixOS service. The connector is registered with the existing ingestion system.",
+              "links": [
+                {
+                  "label": "First commit",
+                  "url": "https://github.com/Romati21/mem-agent-mcp/commit/f35e27ad6ad800fb4f9e36eccc38b84b90eec7b4"
+                },
+                {
+                  "label": "Second commit",
+                  "url": "https://github.com/Romati21/mem-agent-mcp/commit/4725a79b57fb0c35170b38f42e3dfd27a55d7132"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/andthattoo/mem-agent-mcp"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "md-memory-bench",
+        "origin": "https://huggingface.co/blog/driaforall/mem-agent-blog",
+        "branches": [
+          [
+            {
+              "id": "U05",
+              "label": "osbornesec",
+              "relationship": "Adapted the tasks",
+              "size": 2,
+              "type": "Benchmark adaptation",
+              "year": "",
+              "detail": "Gemini CLI instructions name md-memory-bench and prescribe ReAct steps on a Markdown vault with Dria entity links. Separate judge prompts and a task schema support this adaptation. No official benchmark score is established.",
+              "links": [
+                {
+                  "label": "Task description",
+                  "url": "https://github.com/osbornesec/memagent/blob/main/GEMINI.md"
+                },
+                {
+                  "label": "Grading prompt",
+                  "url": "https://github.com/osbornesec/memagent/blob/935fd4f0a7e14a9ab7c8fdd7824329a652704d1a/judges/update_judge.md"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/driaforall/mem-agent-blog"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "E02",
+              "label": "DAIR.AI",
+              "relationship": "Editorial selection",
+              "size": 1,
+              "type": "Editorial selection",
+              "year": "2025",
+              "detail": "Item 8 summarizes the 4B model, training and the 75% result. The Academy entry repeats the selection. Ruvini’s November reading notes explicitly credit DAIR.AI for the same summary.",
+              "links": [
+                {
+                  "label": "Weekly selection",
+                  "url": "https://nlp.elvissaravia.com/p/top-ai-papers-of-the-week-1d7"
+                },
+                {
+                  "label": "DAIR.AI",
+                  "url": "https://academy.dair.ai/papers/mem-agent"
+                },
+                {
+                  "label": "Reading notes",
+                  "url": "https://www.linkedin.com/pulse/llm-papers-reading-notes-november-2025-jean-david-ruvini-bubcc"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/driaforall/mem-agent-blog"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tools",
+    "name": "Dria-Agent-α / DPAB-α",
+    "credit": "Dria · with Ömer Kaya",
+    "groups": [
+      {
+        "title": "Dria-Agent-α",
+        "origin": "https://huggingface.co/blog/andthattoo/dria-agent-a",
+        "branches": [
+          [
+            {
+              "id": "R01",
+              "label": "II-Thought",
+              "relationship": "Cited the article",
+              "size": 2,
+              "type": "Bibliographic citation",
+              "year": "2025",
+              "detail": "Intelligent Internet links the Dria-Agent-α article in reference 23. The report misclassifies its subject and does not establish that the authors trained on Dria data.",
+              "links": [
+                {
+                  "label": "II-Thought · ref. 23",
+                  "url": "https://ii.inc/blog/post/ii-thought"
+                },
+                {
+                  "label": "Dria article",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "E49",
+              "label": "Meagent",
+              "relationship": "Credited the design",
+              "size": 2,
+              "type": "Design credit",
+              "year": "2025",
+              "detail": "The Meagent developer credited the Pythonic calling design as inspiration and linked the 7B model. The examples use other backbones.",
+              "links": [
+                {
+                  "label": "Developer notes",
+                  "url": "https://ongspxm.gitlab.io/devlog/2025/03/devlog-meagent/"
+                },
+                {
+                  "label": "7B model",
+                  "url": "https://huggingface.co/driaforall/Dria-Agent-a-7B"
+                },
+                {
+                  "label": "Project log",
+                  "url": "https://ongspxm.gitlab.io/devlog/2025/01/devlog2025/"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Dria-Agent-α 3B",
+        "origin": "https://huggingface.co/blog/andthattoo/dria-agent-a",
+        "branches": [
+          [
+            {
+              "id": "M11",
+              "label": "Huihui",
+              "relationship": "Modified the model",
+              "size": 2,
+              "type": "Model",
+              "year": "2025",
+              "detail": "Huihui describes its 7B modification as derived from Dria. Multiple independent conversion cards preserve the 3B model ID even though the original 3B card was unavailable. The 7B entry was indexed but could not be reopened.",
+              "links": [
+                {
+                  "label": "3B conversion",
+                  "url": "https://huggingface.co/MaziyarPanahi/Dria-Agent-a-3B-abliterated-GGUF"
+                },
+                {
+                  "label": "7B model",
+                  "url": "https://huggingface.co/huihui-ai/Dria-Agent-a-7B-abliterated"
+                },
+                {
+                  "label": "7B conversion",
+                  "url": "https://huggingface.co/mradermacher/Dria-Agent-a-7B-abliterated-GGUF"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            },
+            {
+              "id": "U23",
+              "label": "Smarteaz",
+              "relationship": "Merged the weights",
+              "size": 2,
+              "type": "Second-generation merge",
+              "year": "",
+              "detail": "An archived model card and merge configuration name the Huihui 3B derivative as a Model Stock input. This is a second-generation model. EvalEval preserved the card.",
+              "links": [
+                {
+                  "label": "Merge configuration",
+                  "url": "https://github.com/evaleval/model-cards/blob/cfdfb1290a1c8a8b6c3f0404b70d9e538d2178ee/cards/main/Nexesenex__Qwen_2.5_3b_Smarteaz_0.01a/sources/README.md#L111-L135"
+                },
+                {
+                  "label": "Model card",
+                  "url": "https://huggingface.co/Nexesenex/Qwen_2.5_3b_Smarteaz_0.01a"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            },
+            {
+              "id": "U31",
+              "label": "Open LLM Leaderboard",
+              "relationship": "Tested the merge",
+              "size": 1,
+              "type": "Evaluation",
+              "year": "2025",
+              "detail": "The public February 27 run covers 38 task configurations of the Smarteaz merge. Its merge recipe names Huihui’s modified Dria 3B as an input. All scores apply to the composite model.",
+              "links": [
+                {
+                  "label": "Leaderboard results",
+                  "url": "https://huggingface.co/datasets/open-llm-leaderboard/Nexesenex__Qwen_2.5_3b_Smarteaz_0.01a-details"
+                },
+                {
+                  "label": "Model card",
+                  "url": "https://huggingface.co/Nexesenex/Qwen_2.5_3b_Smarteaz_0.01a"
+                },
+                {
+                  "label": "Merge configuration",
+                  "url": "https://github.com/evaleval/model-cards/blob/cfdfb1290a1c8a8b6c3f0404b70d9e538d2178ee/cards/main/Nexesenex__Qwen_2.5_3b_Smarteaz_0.01a/sources/README.md#L111-L135"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "U22",
+              "label": "Renoia",
+              "relationship": "Merged six models",
+              "size": 2,
+              "type": "Merge",
+              "year": "2025",
+              "detail": "The author lists Dria-Agent-a-3B among six inputs in a merging experiment motivated by Danish-language adaptation.",
+              "links": [
+                {
+                  "label": "Merge inputs",
+                  "url": "https://huggingface.co/trollek/Qwen2.5-3B-Renoia#models-merged"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            },
+            {
+              "id": "M17",
+              "label": "mradermacher",
+              "relationship": "Converted to GGUF",
+              "size": 2,
+              "type": "Conversion",
+              "year": "2025",
+              "detail": "The publisher provides static and importance-matrix GGUF releases of trollek’s Renoia. Dria 3B was one of six merge inputs, making this an indirect conversion.",
+              "links": [
+                {
+                  "label": "GGUF model",
+                  "url": "https://huggingface.co/mradermacher/Qwen2.5-3B-Renoia-GGUF"
+                },
+                {
+                  "label": "i1 conversion",
+                  "url": "https://huggingface.co/mradermacher/Qwen2.5-3B-Renoia-i1-GGUF"
+                },
+                {
+                  "label": "Renoia",
+                  "url": "https://huggingface.co/trollek/Qwen2.5-3B-Renoia"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "DPAB-α",
+        "origin": "https://huggingface.co/blog/andthattoo/dpab-a",
+        "branches": [
+          [
+            {
+              "id": "E51",
+              "label": "Karminski",
+              "relationship": "Adapted the example",
+              "size": 2,
+              "type": "Example + results",
+              "year": "2025",
+              "detail": "Karminski’s Chinese tutorial links the original articles, adapts the appointment example and reproduces the published 3B and 7B results.",
+              "links": [
+                {
+                  "label": "Tutorial",
+                  "url": "https://github.com/karminski/one-small-step/blob/main/20250117-what-is-pythonic-function-call/what-is-pythonic-function-call.md"
+                },
+                {
+                  "label": "Dria-Agent-α",
+                  "url": "https://huggingface.co/blog/andthattoo/dria-agent-a"
+                },
+                {
+                  "label": "DPAB-α",
+                  "url": "https://huggingface.co/blog/andthattoo/dpab-a"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "E50",
+              "label": "Philipp Schmid",
+              "relationship": "Listed the benchmark",
+              "size": 2,
+              "type": "Benchmark listing",
+              "year": "2025",
+              "detail": "Philipp Schmid’s AI Agent Benchmark Compendium links DPAB-α and explains its 100-task comparison of Python and JSON tool calls.",
+              "links": [
+                {
+                  "label": "Compendium",
+                  "url": "https://www.philschmid.de/benchmark-compedium"
+                },
+                {
+                  "label": "GitHub edition",
+                  "url": "https://github.com/philschmid/ai-agent-benchmark-compendium"
+                },
+                {
+                  "label": "DPAB-α",
+                  "url": "https://huggingface.co/blog/andthattoo/dpab-a"
+                }
+              ]
+            },
+            {
+              "id": "E84",
+              "label": "Young Monkeys",
+              "relationship": "Translated the guide",
+              "size": 1,
+              "type": "Vietnamese translation",
+              "year": "",
+              "detail": "This Vietnamese adaptation credits Phil Schmid at the end and preserves his DPAB-α section on the Python-versus-JSON comparison across 100 tasks.",
+              "links": [
+                {
+                  "label": "Translation",
+                  "url": "https://academy.youngmonkeys.org/library/ban-tom-tat-cac-bo-tieu-chuan-danh-gia-ai-agent-benchmark-compendium"
+                },
+                {
+                  "label": "Original compendium",
+                  "url": "https://www.philschmid.de/benchmark-compedium"
+                },
+                {
+                  "label": "DPAB-α",
+                  "url": "https://huggingface.co/blog/andthattoo/dpab-a"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Pythonic Function Calling",
+        "origin": "https://huggingface.co/datasets/driaforall/pythonic-function-calling",
+        "branches": [
+          [
+            {
+              "id": "U18",
+              "label": "Thimble",
+              "relationship": "Trained a 48M model",
+              "size": 3,
+              "type": "Training report",
+              "year": "2026",
+              "detail": "Thimble’s authors list the Dria dataset in their 48M model’s training mix. Their expansion log records 40,680 rows before further filtering.",
+              "links": [
+                {
+                  "label": "Training mix",
+                  "url": "https://github.com/nikshepsvn/thimble/blob/bb7d5768651d525516f3647d551005a4411845af/paper/thimble.tex#L228-L232"
+                },
+                {
+                  "label": "Expansion log",
+                  "url": "https://github.com/nikshepsvn/thimble/blob/bb7d5768651d525516f3647d551005a4411845af/RESULTS.md#L424-L437"
+                },
+                {
+                  "label": "Download script",
+                  "url": "https://github.com/nikshepsvn/thimble/blob/bb7d5768651d525516f3647d551005a4411845af/scripts/download.py#L120"
+                },
+                {
+                  "label": "Dria dataset",
+                  "url": "https://huggingface.co/datasets/driaforall/pythonic-function-calling"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "U19",
+              "label": "Nemotron 3 Nano",
+              "relationship": "Community fine-tune",
+              "size": 3,
+              "type": "Training",
+              "year": "2026",
+              "detail": "The uploader S4MPL3BI4S reports a QLoRA fine-tune using Dria data and a GGUF release. This is a community adaptation of Nemotron.",
+              "links": [
+                {
+                  "label": "Training notes",
+                  "url": "https://huggingface.co/S4MPL3BI4S/Nemotron-3-Nano-4B-Coding-Agent-GGUF#training"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/datasets/driaforall/pythonic-function-calling"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "U20",
+              "label": "Inkling 2 Mini",
+              "relationship": "Community adapter",
+              "size": 3,
+              "type": "Training",
+              "year": "",
+              "detail": "The adapter card names the Dria dataset and Unsloth. The same uploader’s standalone Q4_K_M release documents the merge into the base weights. One community fine-tune in two formats.",
+              "links": [
+                {
+                  "label": "Adapter",
+                  "url": "https://huggingface.co/S4MPL3BI4S/inkling-2-mini-coding-agent"
+                },
+                {
+                  "label": "GGUF model",
+                  "url": "https://huggingface.co/S4MPL3BI4S/inkling-2-mini-coding-agent-gguf"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/datasets/driaforall/pythonic-function-calling"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Verifiable Lite",
+        "origin": "https://huggingface.co/datasets/driaforall/verifiable-pythonic-function-calling-lite",
+        "branches": [
+          [
+            {
+              "id": "T01",
+              "label": "Thai dataset",
+              "relationship": "Translated 12,571 rows",
+              "size": 3,
+              "type": "Dataset",
+              "year": "",
+              "detail": "Wannaphong identifies Dria’s Verifiable Lite dataset as the source for 12,571 Thai rows. The original citation block lists andthattoo.",
+              "links": [
+                {
+                  "label": "Thai dataset",
+                  "url": "https://huggingface.co/datasets/wannaphong/verifiable-pythonic-function-calling-lite-thai"
+                },
+                {
+                  "label": "Dria dataset",
+                  "url": "https://huggingface.co/datasets/driaforall/verifiable-pythonic-function-calling-lite"
+                }
+              ]
+            },
+            {
+              "id": "T02",
+              "label": "Data Factory",
+              "relationship": "Registry test",
+              "size": 1,
+              "type": "Code",
+              "year": "2026",
+              "detail": "A test requires Wannaphong’s Thai derivative to be registered as a verified row source. This second-generation use establishes configuration without confirming a model run.",
+              "links": [
+                {
+                  "label": "Test code",
+                  "url": "https://github.com/Boom-Vitt/data-factory/blob/de06a8292a0d39fc6dc9952cf415340158364b3d/test_mega_factory.py#L1290-L1296"
+                },
+                {
+                  "label": "Thai dataset",
+                  "url": "https://huggingface.co/datasets/wannaphong/verifiable-pythonic-function-calling-lite-thai"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/datasets/driaforall/verifiable-pythonic-function-calling-lite"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Tiny-Agent-α",
+        "origin": "https://huggingface.co/driaforall/Tiny-Agent-a-1.5B",
+        "branches": [
+          [
+            {
+              "id": "T04",
+              "label": "UPI function calling",
+              "relationship": "Fine-tuned the model",
+              "size": 3,
+              "type": "Training",
+              "year": "2025",
+              "detail": "The card identifies Tiny-Agent-a-1.5B as the fine-tuned base and TRL as the training library. No real-world payment use was established.",
+              "links": [
+                {
+                  "label": "Model card",
+                  "url": "https://huggingface.co/nk0709/tiny-agent-upi-function-calling-v0"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://huggingface.co/driaforall/Tiny-Agent-a-1.5B"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "writing",
+    "name": "Code & writing",
+    "credit": "Open source & essays",
+    "groups": [
+      {
+        "title": "Library contributions",
+        "origin": null,
+        "branches": [
+          [
+            {
+              "id": "PULL11",
+              "label": "MLX",
+              "relationship": "Merged a GELU alias",
+              "size": 3,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Added the tanh spelling for the existing precise GELU approximation and tests for PyTorch API compatibility. The v0.17.0 release includes the change.",
+              "links": [
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/ml-explore/mlx/pull/1268"
+                },
+                {
+                  "label": "Release 0.17.0",
+                  "url": "https://github.com/ml-explore/mlx/releases/tag/v0.17.0"
+                },
+                {
+                  "label": "GELU code",
+                  "url": "https://github.com/ml-explore/mlx/blob/v0.17.0/python/mlx/nn/layers/activations.py#L544-L566"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/ml-explore/mlx"
+                }
+              ]
+            },
+            {
+              "id": "E85",
+              "label": "MLX reference",
+              "relationship": "Documented the alias",
+              "size": 1,
+              "type": "Official API documentation",
+              "year": "",
+              "detail": "The public documentation describes the alias introduced by PR 1268. It belongs to the project that accepted the patch.",
+              "links": [
+                {
+                  "label": "MLX docs",
+                  "url": "https://ml-explore.github.io/mlx/build/html/python/nn/_autosummary/mlx.nn.GELU.html"
+                },
+                {
+                  "label": "Pull request",
+                  "url": "https://github.com/ml-explore/mlx/pull/1268"
+                },
+                {
+                  "label": "Issue",
+                  "url": "https://github.com/ml-explore/mlx/issues/1265"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "PULL12",
+              "label": "TextGrad",
+              "relationship": "Added Ollama support",
+              "size": 3,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Added an Ollama engine through the OpenAI-compatible endpoint, configuration and a unit test. The engine is present in v0.1.6.",
+              "links": [
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/zou-group/textgrad/pull/51"
+                },
+                {
+                  "label": "Engine registry",
+                  "url": "https://github.com/zou-group/textgrad/blob/v0.1.6/textgrad/engine/__init__.py#L66-L72"
+                },
+                {
+                  "label": "Tests",
+                  "url": "https://github.com/zou-group/textgrad/blob/v0.1.6/tests/test_engines.py#L5-L15"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/zou-group/textgrad"
+                }
+              ]
+            },
+            {
+              "id": "PULL12",
+              "key": "PULL12-release",
+              "label": "TextGrad 0.1.6",
+              "relationship": "Shipped the engine",
+              "size": 1,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Added an Ollama engine through the OpenAI-compatible endpoint, configuration and a unit test. The engine is present in v0.1.6.",
+              "links": [
+                {
+                  "label": "Engine registry",
+                  "url": "https://github.com/zou-group/textgrad/blob/v0.1.6/textgrad/engine/__init__.py#L66-L72"
+                },
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/zou-group/textgrad/pull/51"
+                },
+                {
+                  "label": "Tests",
+                  "url": "https://github.com/zou-group/textgrad/blob/v0.1.6/tests/test_engines.py#L5-L15"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/zou-group/textgrad"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Tools and examples",
+        "origin": null,
+        "branches": [
+          [
+            {
+              "id": "PULL01",
+              "label": "SkyRL",
+              "relationship": "Fixed stop tokens",
+              "size": 3,
+              "type": "Merged PR",
+              "year": "2025",
+              "detail": "Adapted OmegaConf list values for the inference backends to resolve a stop-token problem. The SkyRL-Train v0.1.0 release credits the contribution.",
+              "links": [
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/skyrl-project/SkyRL/pull/56"
+                },
+                {
+                  "label": "Release 0.1.0",
+                  "url": "https://github.com/skyrl-project/SkyRL/releases/tag/skyrl_train-v0.1.0"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/skyrl-project/SkyRL"
+                }
+              ]
+            },
+            {
+              "id": "PULL01",
+              "key": "PULL01-release",
+              "label": "SkyRL-Train 0.1.0",
+              "relationship": "Release credit",
+              "size": 1,
+              "type": "Merged PR",
+              "year": "2025",
+              "detail": "Adapted OmegaConf list values for the inference backends to resolve a stop-token problem. The SkyRL-Train v0.1.0 release credits the contribution.",
+              "links": [
+                {
+                  "label": "Release 0.1.0",
+                  "url": "https://github.com/skyrl-project/SkyRL/releases/tag/skyrl_train-v0.1.0"
+                },
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/skyrl-project/SkyRL/pull/56"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/skyrl-project/SkyRL"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "PULL17",
+              "label": "Nous Research",
+              "relationship": "Merged the notebook",
+              "size": 3,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Contributed the chained-calling notebook. Its link to the author’s earlier implementation originates in his own contribution. Later notebook copies are tracked separately.",
+              "links": [
+                {
+                  "label": "Merged change",
+                  "url": "https://github.com/NousResearch/Hermes-Function-Calling/pull/20"
+                },
+                {
+                  "label": "Notebook",
+                  "url": "https://github.com/NousResearch/Hermes-Function-Calling/blob/main/examples/ollama-multiple-fn.ipynb"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/NousResearch/Hermes-Function-Calling"
+                }
+              ]
+            },
+            {
+              "id": "U28",
+              "label": "Saquib Mehmood",
+              "relationship": "Adapted for LM Studio",
+              "size": 2,
+              "type": "Notebook adaptation",
+              "year": "",
+              "detail": "Retains the distinctive multi-call prompt and points to Tekparmak’s original implementation. The notebook uses the local LM Studio endpoint. Its checkpoint copy is folded in.",
+              "links": [
+                {
+                  "label": "Adaptation",
+                  "url": "https://github.com/saquib-mehmood/important_notebooks_llms/blob/0df82a24872d86bc3c85cf3e67fe1ca9a1a587c3/lmstudio.ipynb"
+                },
+                {
+                  "label": "Merged notebook",
+                  "url": "https://github.com/NousResearch/Hermes-Function-Calling/pull/20"
+                },
+                {
+                  "label": "Original example",
+                  "url": "https://github.com/AtakanTekparmak/ollama_langhcain_fn_calling"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "MarketAgents",
+        "origin": "https://github.com/marketagents-ai/MarketAgents",
+        "branches": [
+          [
+            {
+              "id": "PULL09",
+              "label": "Tool engine",
+              "relationship": "Added engine and tests",
+              "size": 3,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Contributed the initial tool-calling engine and tests.",
+              "links": [
+                {
+                  "label": "Source",
+                  "url": "https://github.com/marketagents-ai/MarketAgents/pull/3"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/marketagents-ai/MarketAgents"
+                }
+              ]
+            },
+            {
+              "id": "PULL03",
+              "label": "OpenAI support",
+              "relationship": "Added tool calling",
+              "size": 2,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Contributed an OpenAI tool caller.",
+              "links": [
+                {
+                  "label": "Source",
+                  "url": "https://github.com/marketagents-ai/MarketAgents/pull/36"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/marketagents-ai/MarketAgents"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "PULL04",
+              "label": "Information board",
+              "relationship": "Added a mock",
+              "size": 2,
+              "type": "Merged PR",
+              "year": "2024",
+              "detail": "Added requirements and a mock implementation of a minimal information board.",
+              "links": [
+                {
+                  "label": "Source",
+                  "url": "https://github.com/marketagents-ai/MarketAgents/pull/30"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/marketagents-ai/MarketAgents"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "tiny_fnc_engine",
+        "origin": "https://github.com/AtakanTekparmak/tiny_fnc_engine",
+        "branches": [
+          [
+            {
+              "id": "U27",
+              "label": "LLM-SATD",
+              "relationship": "Extracted comments",
+              "size": 3,
+              "type": "Research dataset",
+              "year": "",
+              "detail": "The project table records selected_for_extraction=True, 60 extracted comments and 43 commits for tiny_fnc_engine. The chosen repository list corroborates selection. The data do not establish that all 60 were labeled as technical debt. The adjacent easy_fnc row is a candidate only.",
+              "links": [
+                {
+                  "label": "Repository list",
+                  "url": "https://github.com/Seyviour/llm_satd/blob/main/data/repositories.csv"
+                },
+                {
+                  "label": "Selection",
+                  "url": "https://github.com/Seyviour/llm_satd/blob/3bca49a552da15559888e80e5a81e3a351199b75/dataset_construction/comment_extraction/chosen_repo_names.txt#L2011"
+                },
+                {
+                  "label": "Project file",
+                  "url": "https://github.com/Seyviour/llm_satd/blob/3bca49a552da15559888e80e5a81e3a351199b75/dataset_construction/repo_identification/open_source_insights/projects.txt"
+                },
+                {
+                  "label": "Original work",
+                  "url": "https://github.com/AtakanTekparmak/tiny_fnc_engine"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "E82",
+              "label": "NLP tutorial",
+              "relationship": "Explained the code",
+              "size": 1,
+              "type": "Chinese tutorial",
+              "year": "2024",
+              "detail": "A preserved article explicitly links the repository and explains dynamic registration, chained calls, JSON parsing and type validation. The archive retains the author and date.",
+              "links": [
+                {
+                  "label": "Tutorial",
+                  "url": "https://github.com/z11r00/api_center/blob/63de280a638812e2bf586b05bfaab84d8e857e02/api/article/details/87e40e38ca5e44ccab8bda80326bd82c.json"
+                },
+                {
+                  "label": "Library",
+                  "url": "https://github.com/AtakanTekparmak/tiny_fnc_engine"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "title": "Research writing",
+        "origin": null,
+        "branches": [
+          [
+            {
+              "id": "E79",
+              "label": "GenAI360",
+              "relationship": "Credited a thread",
+              "size": 1,
+              "type": "Newsletter credit",
+              "year": "2024",
+              "detail": "The newsletter names Tekparmak and links his explanation of the generator and discriminator in rStar. Credit applies to the thread. The underlying paper is by other researchers.",
+              "links": [
+                {
+                  "label": "Newsletter",
+                  "url": "https://genai360.beehiiv.com/p/the-strawberry-mystery"
+                },
+                {
+                  "label": "Original thread",
+                  "url": "https://x.com/AtakanTekparmak/status/1823776878747877572"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": "E80",
+              "label": "Zeguan Xiao",
+              "relationship": "Reading list",
+              "size": 1,
+              "type": "Reading list",
+              "year": "2026",
+              "detail": "The July 25 list includes the title, author and personal-site URL. The HTML and Markdown versions are one reading list.",
+              "links": [
+                {
+                  "label": "Reading list",
+                  "url": "https://github.com/ZeguanXiao/blog-reading-list/blob/b34dba11889c24f9fa045cd697debb87ad400239/blogs.md"
+                },
+                {
+                  "label": "J-Lens essay",
+                  "url": "https://atakantekparmak.github.io/blog/inductive-value-loading-2/"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]
